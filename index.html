@@ -686,6 +686,28 @@
     #tiles, #bank, #atom-table { flex-shrink: 0; }
 
 
+    /* outer and central atoms (step by step, while lone pairs are being placed) */
+    #role-key { position: absolute; left: 10px; bottom: 9px; z-index: 2; display: flex; gap: 0.3rem 0.9rem; flex-wrap: wrap; padding: 0.25rem 0.6rem; border-radius: 0.5rem; background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.18); font-size: 0.72rem; font-weight: 700; pointer-events: none; }
+    #role-key span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+    #role-key i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 4px solid currentColor; opacity: 0.75; }
+    #role-key .k-o { color: #60a5fa; } #role-key .k-c { color: #c084fc; }
+    .ask-row { gap: 0.5rem; }
+    .ask-row .cp-btn { padding: 0.5rem 0.9rem; }
+    .chip .en { font-size: 0.7rem; font-weight: 800; color: #a7f3d0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    /* the reference sheet: larger type throughout */
+    .modal-card.wide { max-width: 58rem; }
+    .modal-body.ref { font-size: 0.95rem; }
+    .modal-body.ref h3 { font-size: 0.84rem; }
+    table.ref-t { font-size: 0.93rem; } table.ref-t th { font-size: 0.74rem; } table.ref-t td { padding: 0.45rem 0.6rem; }
+    .modal-body.ref .note { font-size: 0.86rem; } .modal-body.ref .eqline { font-size: 1.02rem; }
+    table.pt { font-size: 0.9rem; border-spacing: 4px; }
+    table.pt th { font-size: 0.8rem; padding: 0 0.25rem 0.25rem; }
+    table.pt td { width: 4.4rem; height: 4rem; border-color: rgba(255,255,255,0.28); }
+    table.pt td .en { font-size: 0.86rem; font-weight: 600; }
+    table.pt td .sy { font-size: 1.45rem; }
+    @media (max-width: 640px) { table.pt td { width: 3.1rem; height: 3.3rem; } table.pt td .sy { font-size: 1.1rem; } table.pt td .en { font-size: 0.7rem; } table.pt th { font-size: 0.66rem; } }
+    #role-key .k-d { color: #cbd5e1; font-weight: 600; } #role-key .k-d b { color: #64748b; font-weight: 800; }
+
     /* ───────── Light mode ───────── */
     html.light body { background-color: #e6ecf5; }
     html.light #app, html.light .modal-card { filter: invert(1) hue-rotate(180deg); }
@@ -790,12 +812,12 @@
     /* the drawing: same hues as dark mode, darkened enough to read on white */
     html.light svg .bd { stroke: #65a3ff; }
     html.light svg .lpd { fill: #994a00; stroke: #e3a459; stroke-width: 0.9; }
-    html.light svg .rg-ok { stroke: #18a54c; } html.light svg .rg-low { stroke: #ff7428; } html.light svg .rg-high { stroke: #ff7676; } html.light svg .rg-exp { stroke: #1ba4c5; } html.light svg .rg-few { stroke: #938c87; } html.light svg .rg-off { stroke: #9fadc1; }
+    html.light svg .rg-ok { stroke: #18a54c; } html.light svg .rg-low { stroke: #bb5900; } html.light svg .rg-high { stroke: #ff6c6c; } html.light svg .rg-exp { stroke: #1ba4c5; } html.light svg .rg-few { stroke: #938c87; } html.light svg .rg-off { stroke: #9fadc1; }
     html.light #cv .hl-y { stroke: #058520; stroke-width: 2.2; fill: rgba(0,110,16,0.2); }
     html.light #cv .hl-s { stroke: #058520; }
     /* legend and ledger */
-    html.light #ring-key .k-ok { color: #4bb673; } html.light #ring-key .k-low { color: #ff8f5a; } html.light #ring-key .k-high { color: #ff8383; } html.light #ring-key .k-exp { color: #4cb2ce; }
-    html.light .st.ok { color: #4bb673; } html.light .st.low { color: #ff8f5a; } html.light .st.high { color: #ff8383; } html.light .st.exp { color: #4cb2ce; } html.light .st.few { color: #afaba6; }
+    html.light #ring-key .k-ok { color: #4bb673; } html.light #ring-key .k-low { color: #d77f15; } html.light #ring-key .k-high { color: #ff7f7f; } html.light #ring-key .k-low i { border-color: #bb5900; } html.light #ring-key .k-high i { border-color: #ff6c6c; } html.light #ring-key .k-exp { color: #4cb2ce; }
+    html.light .st.ok { color: #4bb673; } html.light .st.low { color: #d77f15; } html.light .st.high { color: #ff7f7f; } html.light .st.exp { color: #4cb2ce; } html.light .st.few { color: #afaba6; }
     html.light .tile-s { background: #000000; border-color: #505f74; } html.light .tile-s .k { color: #9fadc1; } html.light .tile-s .v { color: #e1e9fc; } html.light .tile-s .v small { color: #9fadc1; }
     html.light .tile-s.bond { border-color: #65a3ff; } html.light .tile-s.bond .v { color: #81b2ff; }
     html.light .tile-s.lone { border-color: #a15800; } html.light .tile-s.lone .v { color: #e1e9fc; }
@@ -814,6 +836,24 @@
     /* pop-ups */
     html.light .modal-foot button { background: #65a3ff; color: #000000; } html.light .modal-foot button:hover { background: #81b2ff; }
     html.light .lpc { color: #d16f00; }
+    /* outer / central shading, question buttons, electronegativity on the element buttons */
+    html.light svg .role-o { stroke: #4192ff; } html.light svg .role-c { stroke: #c26fff; }
+    html.light #role-key { background: #000000; border-color: #505f74; } html.light #role-key .k-o { color: #51a3ff; } html.light #role-key .k-c { color: #e989ff; }
+    html.light .chip .en { color: #49bd9c; } html.light .chip.on .en { color: #71cab1; }
+    /* reference sheet and other pop-ups: black on white */
+    html.light .modal-card { background: #000000; border-color: #6a788e; color: #e1e9fc; }
+    html.light .modal-head, html.light .modal-foot { background: #0c121b; border-color: #3f4c5e; color: #e1e9fc; }
+    html.light .modal-body { color: #cdd8ea; } html.light .modal-body b, html.light .modal-body strong { color: #ffffff; }
+    html.light .modal-body.ref h3 { color: #49bd9c; }
+    html.light table.ref-t th { color: #b3c1d5; border-bottom-color: #7f8fa6; } html.light table.ref-t td { border-bottom-color: #232d39; color: #cdd8ea; }
+    html.light table.ref-t td.eqc, html.light table.ref-t.mm td:nth-child(even), html.light .modal-body.ref .eqline { color: #ffffff; }
+    html.light .modal-body.ref .note { color: #b3c1d5; }
+    html.light .modal-body .box { background: #070b0f; border-color: #505f74; }
+    html.light table.pt th { color: #cdd8ea; } html.light table.pt td { border-color: #7f8fa6; }
+    html.light table.pt td.na { border-color: rgba(0,0,0,0); }
+    html.light table.pt td .en { color: #e1e9fc; } html.light table.pt td .sy { color: #ffffff; }
+    html.light svg .atx-dim { fill: #505c6c; }
+    html.light #role-key .k-d { color: #b3c1d5; } html.light #role-key .k-d b { color: #505c6c; }
 </style>
 </head>
 <body>
@@ -904,6 +944,7 @@
                 <div id="pv-status"></div>
                 <div id="pv-caption"></div>
                 <div id="cv-empty"></div>
+                <div id="role-key" style="display:none"><span class="k-o"><i></i>outer atom</span><span class="k-c"><i></i>central atom</span><span class="k-d"><b>X</b> grey symbol: leave alone in this step</span></div>
             </div>
             <div id="pv-controls">
                 <button type="button" id="btn-check2" class="cp-btn b-blue" disabled>✓ CHECK THIS STEP</button>
@@ -947,7 +988,7 @@
             <ol>
                 <li><b>Choose a structure.</b> Pick a level under your course, then a molecule or ion, or let a <b>RANDOM PROBLEM</b> button choose for you. Levels 1 and 2 (CHEM 3) use the octet rule and electronegativity. Level 3 (CHEM 1A) adds formal charge and expanded octets. A structure you have finished is marked <b>✓ COMPLETED</b> in green.</li>
                 <li><b>Read the problem</b> and choose how much guidance you want.
-                    <br><b>STEP BY STEP:</b> you are led through one guideline at a time. Press <b>CHECK</b> after each step and then the glowing <b>CONTINUE</b> button.
+                    <br><b>STEP BY STEP:</b> you are led through one guideline at a time. Several steps begin with a yes-or-no question (for example, whether any electrons are left to place); the drawing tools unlock when there is something to draw. Press <b>CHECK</b> after each step and then the glowing <b>CONTINUE</b> button. While you add lone pairs, outer atoms are shaded blue and central atoms purple (the atoms that are not being worked on in that step have a grey symbol), and the element buttons show each element's electronegativity (EN).
                     <br><b>ON MY OWN:</b> no questions. Every tool is unlocked, and you draw the whole structure. Press <b>CHECK STRUCTURE</b> under the drawing whenever you like: the left panel lists what is right and what still needs fixing.</li>
             </ol>
             <p><b>The drawing tools</b> (step by step, the tools you need unlock as you reach each step):</p>
@@ -1458,9 +1499,10 @@ function structureSVG(st, lay, opts = {}) {
     for (const a of st.atoms) {
         const p = pos[a.id]; if (!p) continue; const r = radius(a.el), d = dom[a.id] || { bondAng: {}, lpAng: [] };
         const stt = opts.counts ? eStatus(st, a) : 'off', hl = !!opts.hl && opts.hl.has(a.id);
+        if (opts.roles) extra += `<circle class="${opts.roles.has(a.id) ? 'role-o' : 'role-c'}" cx="${p.x}" cy="${p.y}" r="${r + 6.5}" fill="none" stroke="${opts.roles.has(a.id) ? '#60a5fa' : '#c084fc'}" stroke-width="8" stroke-opacity="0.5" pointer-events="none"/>`;
         if (hl) extra += `<circle class="hl-y" cx="${p.x}" cy="${p.y}" r="${r + 21}" fill="rgba(250,204,21,0.07)" stroke="#facc15" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`;
         atoms += `<g data-k="atom" data-id="${a.id}" class="atom"><circle class="rg-${stt}" cx="${p.x}" cy="${p.y}" r="${r}" fill="${EL[a.el].c}" fill-opacity="0.2" stroke="${RING[stt]}" stroke-width="${stt === 'off' ? 1.5 : 2.5}"/>`
-            + `<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central" font-size="${a.el.length > 1 ? 15 : 17}" font-weight="800" fill="#fff">${a.el}</text></g>`;
+            + `<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central" font-size="${a.el.length > 1 ? 15 : 17}" font-weight="800" ${opts.dim && opts.dim.has(a.id) ? 'class="atx-dim" fill="#64748b"' : 'fill="#fff"'}>${a.el}</text></g>`;
         d.lpAng.slice(0, a.lp).forEach(ang => {
             const c = lpPoint(p, a.el, ang), tx = Math.sin(rad(ang)) * 4.6, ty = Math.cos(rad(ang)) * 4.6;
             lps += `<circle class="lpd" cx="${c.x + tx}" cy="${c.y + ty}" r="2.7" fill="#fde047"/><circle class="lpd" cx="${c.x - tx}" cy="${c.y - ty}" r="2.7" fill="#fde047"/>`;
@@ -1574,13 +1616,35 @@ const tk = t => `<span class="tk">${TOOL_N[t]}</span>`;
 const steps = () => (!S.mol ? [] : S.mode === 'own' ? ['build'] : ['count', 'skel', 'bond', 'outer', 'central', 'multi', ...(S.mol.lvl >= 3 ? ['fc'] : []), ...(S.mol.bestSt ? ['best'] : [])]);
 function resetQ() {
     Q = { hold: null };
-    for (const k of ALLK) Q[k] = { st: 'open', tries: 0, hints: 0, fb: null, vals: {}, ok: {}, sol: false };
+    for (const k of ALLK) Q[k] = { st: 'open', tries: 0, hints: 0, fb: null, vals: {}, ok: {}, sol: false, ask: null };
     S.peek = {};
 }
 function resetProblem() { resetQ(); S.st = { atoms: [], links: [] }; S.hist = []; S.base = clone(S.st); S.tool = null; S.arm = null; S.pend = undefined; S.hl = null; S.pos = {}; S.nextId = 1; S.reached = Math.min(S.reached, 2); if ($('questions')) { $('questions').innerHTML = ''; $('end-card').innerHTML = ''; } relayout(true); }
 const resolved = k => !!Q[k] && Q[k].st !== 'open';
 function curKey() { if (!S.mol) return null; if (Q.hold) return Q.hold; return steps().find(k => !resolved(k)) || null; }
-const activeBuild = () => { const k = S.stage === 3 && S.mol && !Q.hold ? curKey() : null; return k && TOOLSET[k] ? k : null; };
+const activeBuild = () => { const k = S.stage === 3 && S.mol && !Q.hold ? curKey() : null; return k && TOOLSET[k] && !askPending(k) ? k : null; };
+// Step by step, four steps begin with a decision: is there anything to do here at all? The tools unlock once the student has decided.
+const ASK = {
+    outer: { q: () => (S.mol.diatomic ? 'Does the <b>more electronegative</b> atom still need lone pairs to complete its octet?' : 'Look at the <b>outer</b> atoms (shaded blue). Does any of them still need lone pairs to complete its octet?'), yes: 'YES, ADD LONE PAIRS', no: 'NO, THEY ARE COMPLETE',
+        go: () => `Yes. With ${tk('lp')}, click an atom to add a lone pair, until ${S.mol.diatomic ? 'that atom has' : 'every outer atom has'} an octet. Then press CHECK.` },
+    central: { q: () => 'Compare the electrons in your drawing with the total you counted in step A. Are any valence electrons still <b>left to place</b>?', yes: 'YES, SOME ARE LEFT', no: 'NO, ALL ARE PLACED',
+        go: () => `Yes. Put them on the ${S.mol.diatomic ? 'other atom' : 'central atom (shaded purple)'} as lone pairs with ${tk('lp')}, then press CHECK.` },
+    multi: { q: () => 'Check the electrons around each atom. Does this structure need a <b>double or triple bond</b>?', yes: 'YES, IT NEEDS ONE', no: 'NO, IT IS COMPLETE',
+        go: () => `Yes. With ${tk('share')}, click a lone pair on a neighboring atom to move it into the bond between them. Then press CHECK.` },
+    best: { q: () => 'Look at the formal charges now shown on the drawing. Could a different arrangement of the electron pairs give <b>better formal charges</b>?', yes: 'YES, IT CAN BE IMPROVED', no: 'NO, THIS IS THE BEST',
+        go: () => `Yes. Rearrange lone pairs and bonds with ${tk('share')}, the bond tools, ${tk('lp')} and ${tk('erase')}. Then press CHECK.` },
+};
+const askPending = k => S.mode !== 'own' && !!ASK[k] && !!Q[k] && Q[k].st === 'open' && Q[k].ask !== 'yes';
+function answerAsk(k, v) {
+    const q = Q[k]; if (!q || k !== curKey() || !askPending(k)) return;
+    const r = CHECKS[k](), need = !r.ok;                    // is the drawing, as it stands, already what this step asks for?
+    if ((v === 'yes') === need) {
+        if (need) { q.ask = 'yes'; q.fb = { c: 'right', h: '✓ ' + ASK[k].go() }; autoTool(); }
+        else { q.tries++; q.ask = 'no'; q.fb = { c: 'right', h: '✓ ' + r.msg }; resolve(k, 'correct'); }
+    } else { q.tries++; SC.streak = 0; renderScore(); q.fb = { c: 'warn', h: (need ? 'Look again. ' : 'Look again: nothing needs to change in this step. ') + r.msg }; }
+    renderQA(); redraw();
+}
+const rolesOn = () => { const k = S.stage === 3 && S.mol && S.mode !== 'own' && !S.mol.diatomic ? curKey() : null; return k === 'outer' || k === 'central'; };
 const own = () => S.mode === 'own';
 const knowN = () => (own() ? resolved('build') : resolved('count'));       // working alone, the total is not given away until the structure is finished
 const showFC = () => !!S.mol && S.mol.lvl >= 3 && (own() ? resolved('build') : resolved('fc'));
@@ -1650,11 +1714,11 @@ function setLevel(l) { if (S.lvl === l) return; S.lvl = l; S.mi = null; S.mol = 
 function setMol(i, keepStage) { S.mi = i; S.mol = MOLS[i]; S.lvl = S.mol.lvl; resetProblem(); if (!keepStage) { S.stage = 1; S.reached = 1; } renderAll(); }
 function goStage(n) {
     if (n > 1 && !S.mol) return;
-    S.stage = n; S.reached = Math.max(S.reached, n);
+    S.stage = n; S.reached = Math.max(S.reached, n); S.stageMove = n;
     if (n === 3 && !$('questions').children.length) buildGroups();
     if (n === 3) autoTool();
     renderAll();
-    const sec = $('sec' + n); setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 250);
+    const sec = $('sec' + n); if (n !== 2) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 250);
 }
 function startOver() { S.stage = 1; S.reached = 1; S.lvl = null; S.mi = null; S.mol = null; resetProblem(); renderAll(); $('lscroll').scrollTop = 0; }
 function autoTool() { const k = activeBuild(); S.tool = k ? (TOOLSET[k].includes(S.tool) ? S.tool : FIRST_TOOL[k]) : null; S.arm = null; S.pend = undefined; }
@@ -1715,6 +1779,7 @@ function checkCount() {
 // build steps: the work happens on the canvas
 function buildCard(k, todo, ruleH) {
     const q = Q[k];
+    if (askPending(k)) return `<div class="q-card ${cardCls(q)}" data-step="${k}">${head(ASK[k].q())}${ruleH || ''}<div class="q-in ask-row"><button class="cp-btn b-blue" data-act="ask" data-k="${k}" data-v="yes">${ASK[k].yes}</button><button class="cp-btn b-blue" data-act="ask" data-k="${k}" data-v="no">${ASK[k].no}</button></div>${fbHTML(q)}${helpHTML(k)}</div>`;
     return `<div class="q-card ${cardCls(q)}" data-step="${k}"><div class="todo">${todo}</div>${ruleH || ''}${checkBtn(k, k === 'build' ? '' : 'Draw on the canvas, then check.')}${fbHTML(q)}${helpHTML(k)}</div>`;
 }
 const CARD = {
@@ -1722,13 +1787,13 @@ const CARD = {
     skel: () => { const m = S.mol; return buildCard('skel', `Place the atoms of <b>${m.f}</b> on the canvas the way they are connected. With ${tk('atom')}, click an element; the first atom is placed for you. The element stays selected: click an atom on the canvas (or press on it and drag outward) to attach another atom <b>next to</b> it, and choose a different element whenever you need one. You decide how many atoms to add and where. The dotted lines only mark which atoms are neighbors.`,
         rule('GUIDELINE', (m.seq ? 'Here the formula (and the clue) tells you how the atoms are connected.' : m.diatomic ? 'With only two atoms there is no central atom: they are simply neighbors.' : 'Place the <b>least electronegative</b> element in the center, surrounded by the other atoms.') + ' <b>Hydrogen is never in the center</b>: it can form only one bond.' + (m.clue ? `<br><b>Clue:</b> ${m.clue}.` : ''))); },
     bond: () => buildCard('bond', `Join the neighboring atoms with single bonds. With ${tk('bond')}, click each dotted connection.`, rule('GUIDELINE', 'Each line stands for <b>2 shared electrons</b>. Without shared electrons the atoms would not be held together. Watch the electron ledger: every bond uses 2 of your valence electrons.')),
-    outer: () => { const m = S.mol; return buildCard('outer', (m.diatomic ? `There is no central atom in a two-atom molecule, so start with the <b>more electronegative</b> atom (either one if they are the same element).` : `Give every <b>outer</b> atom a complete octet.`) + ` With ${tk('lp')}, click an atom to add a lone pair. If no outer atom needs electrons, just press CHECK.`,
+    outer: () => { const m = S.mol; return buildCard('outer', (m.diatomic ? `There is no central atom in a two-atom molecule, so start with the <b>more electronegative</b> atom (either one if they are the same element).` : `Give every <b>outer</b> atom (shaded blue) a complete octet.`) + ` With ${tk('lp')}, click an atom to add a lone pair.`,
         rule('GUIDELINE', 'An outer atom is attached to only one other atom. Its single bond already counts as 2 electrons, so it needs lone pairs to reach 8. <b>Hydrogen</b> is complete with its one bond (a duet of 2 electrons).')); },
-    central: () => { const m = S.mol; return buildCard('central', `Compare the electrons in your drawing with the total from step A (see <b>LEFT TO PLACE</b> in the ledger). Put any that remain on the ${m.diatomic ? 'other atom' : 'central atom'} as lone pairs. If none remain, just press CHECK.`,
+    central: () => { const m = S.mol; return buildCard('central', `Compare the electrons in your drawing with the total from step A (see <b>LEFT TO PLACE</b> in the ledger). Put the electrons that remain on the ${m.diatomic ? 'other atom' : 'central atom (shaded purple)'} as lone pairs.`,
         rule('GUIDELINE', 'When this step is finished, <b>all</b> of the valence electrons are in the structure. After that, no more electrons may be added.' + (m.lvl === 3 ? ' A central atom from period 3 or below can end up with <b>more than 8</b> electrons.' : ''))); },
-    multi: () => { const m = S.mol; return buildCard('multi', `Does every atom have a complete octet (hydrogen: 2)? If so, just press CHECK. If an atom is short, use ${tk('share')}: click a lone pair on a neighboring atom to move it into the bond between them. (You can also remove a lone pair with ${tk('erase')} and redraw the bond with ${tk('dbl')} or ${tk('trp')}.)`,
+    multi: () => { const m = S.mol; return buildCard('multi', `An atom is short of an octet. Use ${tk('share')}: click a lone pair on a neighboring atom to move it into the bond between them. (You can also remove a lone pair with ${tk('erase')} and redraw the bond with ${tk('dbl')} or ${tk('trp')}.)`,
         rule('GUIDELINE', 'Moving a lone pair into a bond makes a double bond (two moves make a triple bond). The total number of electrons does <b>not</b> change. Elements in groups 2A and 3A (Be, B) are stable with fewer than 8 electrons.' + (m.lvl <= 2 ? ' If more than one outer atom could share, choose so that each atom ends with its usual number of bonds: O 2, N 3, C 4, and halogens 1.' : m.bestSt ? ' For now, stop as soon as every atom has an octet. Formal charges come next.' : ''))); },
-    best: () => buildCard('best', `Look at the formal charges now shown on the drawing. Can they be brought closer to zero? Rearrange lone pairs and bonds with ${tk('share')}, the bond tools, ${tk('lp')} and ${tk('erase')}. If your structure is already the best one, just press CHECK.`,
+    best: () => buildCard('best', `Look at the formal charges now shown on the drawing. Can they be brought closer to zero? Rearrange lone pairs and bonds with ${tk('share')}, the bond tools, ${tk('lp')} and ${tk('erase')}. `,
         rule('CHOOSING THE BEST STRUCTURE', '<b>1.</b> Formal charges as close to zero as possible. <b>2.</b> Any negative formal charge on the more electronegative atom. <b>3.</b> C, N, O and F never exceed an octet; a central atom from period 3 or below may.')),
     build: () => { const m = S.mol; return buildCard('build', `Draw the complete Lewis structure of <b>${m.f}</b>, showing every valence electron. All of the tools are unlocked: place the atoms, connect them with single, double or triple bonds, and add lone pairs. When you think it is finished, press <b>CHECK STRUCTURE</b> (here or under the drawing).`,
         rule('A REASONABLE ORDER TO WORK IN', 'Count the valence electrons → least electronegative atom in the center (never H) → single bonds → octets on the outer atoms → remaining electrons on the central atom → multiple bonds if the central atom is short of an octet.' + (m.lvl >= 3 ? ' Then compare formal charges to choose the best structure.' : '') + (m.clue ? `<br><b>Clue:</b> ${m.clue}.` : ''))); },
@@ -1890,15 +1955,15 @@ const HINTS = {
     bond: () => { const n = S.st.links.length; return [`Choose ${tk('bond')}, then click each dotted connection. Each line you draw is one shared pair: 2 electrons.`, `There are ${plural(n, 'connection')}, so you need ${plural(n, 'single bond')}. Together they use ${2 * n} of the ${S.mol.N} valence electrons.`]; },
     outer: () => { const w = walk(), m = w.m, out = outerIds(w.bonded).map(id => atomOf(w.bonded, id).el).filter(e => e !== 'H'); return [
         m.diatomic ? 'In a two-atom molecule, complete the octet of the <b>more electronegative</b> atom first (if both atoms are the same element, pick either one). Its bond counts as 2, so it needs 3 lone pairs.' : 'Outer atoms are attached to only <b>one</b> other atom. Each already has 2 electrons from its bond, so it needs 6 more: <b>3 lone pairs</b>. Hydrogen is complete with its bond alone.',
-        out.length ? `${m.diatomic ? 'Here that atom is' : 'Outer atoms that need lone pairs here:'} ${countList(out)}. Give ${out.length > 1 ? 'each one' : 'it'} 3 lone pairs.` : 'Every outer atom in this structure is a hydrogen, and hydrogen is already complete. Nothing needs to be added: press CHECK.',
+        out.length ? `${m.diatomic ? 'Here that atom is' : 'Outer atoms that need lone pairs here:'} ${countList(out)}. Give ${out.length > 1 ? 'each one' : 'it'} 3 lone pairs.` : 'Every outer atom in this structure is a hydrogen, and hydrogen is already complete. Nothing needs to be added: answer NO.',
         `When this step is finished, the structure holds ${usedE(w.outer)} of the ${m.N} valence electrons.`]; },
     central: () => { const w = walk(), m = w.m, r = m.N - usedE(w.outer); const got = w.central.atoms.filter(a => a.lp > atomOf(w.outer, a.id).lp);
         return ['Look at <b>LEFT TO PLACE</b> in the electron ledger. It compares the electrons in your drawing with the total you counted in step A.',
-            r ? `${m.N} − ${usedE(w.outer)} = <b>${r}</b> electrons (${plural(r / 2, 'lone pair')}) are still to be placed.` : `All ${m.N} electrons are already in the structure. Nothing remains: press CHECK.`,
+            r ? `${m.N} − ${usedE(w.outer)} = <b>${r}</b> electrons (${plural(r / 2, 'lone pair')}) are still to be placed.` : `All ${m.N} electrons are already in the structure. Nothing remains: answer NO.`,
             ...(r ? [`${listAnd(got.map(a => `add ${plural(a.lp - atomOf(w.outer, a.id).lp, 'lone pair')} to ${a.el}`)).replace(/^a/, 'A')}.` + (got.some(a => eAround(w.central, a.id) > 8) ? ` That takes ${got.find(a => eAround(w.central, a.id) > 8).el} past 8 electrons, which is allowed for an atom in period 3 or below.` : '')] : [])]; },
     multi: () => { const w = walk(), m = w.m, low = w.central.atoms.filter(a => a.el !== 'H' && eAround(w.central, a.id) < 8), needs = multiDesc(m.target) !== 'only single bonds';
         return ['Check every atom: count 2 for each lone pair and 2 for each line touching it. With ELECTRON COUNTS on, an orange outline marks an atom that is short of an octet.',
-            needs ? `${listAnd(low.map(a => `${a.el} has only ${eAround(w.central, a.id)} electrons`))}. No electrons are left to add, so a neighbor must share: choose ${tk('share')} and click a lone pair on an atom next to it.` : low.length ? `${low[0].el} has only ${eAround(w.central, low[0].id)} electrons, but it is in group ${EL[low[0].el].g}: it is stable with fewer than 8. No multiple bonds are needed: press CHECK.` : 'Every atom already has a complete octet (each hydrogen has 2). No multiple bonds are needed: press CHECK.',
+            needs ? `${listAnd(low.map(a => `${a.el} has only ${eAround(w.central, a.id)} electrons`))}. No electrons are left to add, so a neighbor must share: choose ${tk('share')} and click a lone pair on an atom next to it.` : low.length ? `${low[0].el} has only ${eAround(w.central, low[0].id)} electrons, but it is in group ${EL[low[0].el].g}: it is stable with fewer than 8. No multiple bonds are needed: answer NO.` : 'Every atom already has a complete octet (each hydrogen has 2). No multiple bonds are needed: answer NO.',
             ...(needs ? [`The finished structure has ${multiDesc(m.target)}.`] : [])]; },
     fc: () => { const g = fcGroups(S.st), x = g.find(y => y.fc !== 0) || g[0]; return [
         'formal charge = (valence electrons) − (lone-pair electrons) − (number of bonds). It compares the electrons an atom "owns" in the structure with the number it brought.',
@@ -1994,6 +2059,7 @@ function endCard() {
 
 // ───────────────────────── "Next step" guide: one prompt glows at a time ─────────────────────────
 const GUIDE_T = { count: 'Count the valence electrons.', skel: 'Place the atoms on the canvas, then press CHECK.', bond: 'Join the atoms with single bonds, then press CHECK.', outer: 'Complete the octets of the outer atoms, then press CHECK.', central: 'Place any remaining electrons, then press CHECK.', multi: 'Form multiple bonds if an atom is short of an octet, then press CHECK.', fc: 'Assign a formal charge to each atom.', best: 'Refine the structure using formal charges, then press CHECK.', build: 'Draw the whole structure on the canvas, then press CHECK STRUCTURE.' };
+const ASK_T = { outer: 'Decide whether the outer atoms need lone pairs.', central: 'Decide whether any electrons are left to place.', multi: 'Decide whether a double or triple bond is needed.', best: 'Decide whether the formal charges can be improved.' };
 function nextStep() {
     if (S.stage === 1) {
         if (!S.lvl) return { sel: '#pk-law', text: '<b>1.A.</b> Select a level under your course, or press a RANDOM PROBLEM button.' };
@@ -2004,17 +2070,42 @@ function nextStep() {
     const k = curKey();
     if (k) {
         if (Q.hold === k) return { sel: '#questions [data-act="next"]', text: Q[k].st === 'revealed' ? 'Study the worked solution, then press CONTINUE.' : '✓ Correct. Press CONTINUE to go on to the next step.' };
-        return { sel: `#questions [data-step="${k}"]`, text: `<b>3.${stepLetter(k)}.</b> ${GUIDE_T[k]}` };
+        return { sel: `#questions [data-step="${k}"]`, text: `<b>3.${stepLetter(k)}.</b> ${askPending(k) ? ASK_T[k] : GUIDE_T[k]}` };
     }
     return { sel: '#btn-new', text: 'Structure complete. Go on to the next one, or try this one again another way.' };
 }
-let lastGuide = '';
+let lastGuide = '', scrollJob = 0;
+// Scroll slowly until `el` sits just above the bottom edge of the view (the steps panel, or the whole page on a narrow screen).
+function slowReveal(el, delay) {
+    const job = ++scrollJob, DUR = 1700, M = 24;
+    setTimeout(() => {
+        if (job !== scrollJob || !el.isConnected) return;
+        const ls = $('lscroll'), inPanel = ls.contains(el) && ls.scrollHeight > ls.clientHeight + 2 && getComputedStyle(ls).overflowY !== 'visible', sc = inPanel ? ls : (document.scrollingElement || document.documentElement);
+        const target = () => { const r = el.getBoundingClientRect(), vb = inPanel ? ls.getBoundingClientRect().bottom : window.innerHeight, vt = inPanel ? ls.getBoundingClientRect().top : 0;
+            return r.bottom > vb - M ? sc.scrollTop + r.bottom - (vb - M) : r.top < vt + M ? sc.scrollTop - (vt + M - r.top) : null; };
+        const first = target(); if (first === null) return;                                    // already in view
+        if (REDUCED) { sc.scrollTop = first; return; }
+        const start = sc.scrollTop, t0 = performance.now();
+        const step = now => {
+            if (job !== scrollJob || !el.isConnected) return;
+            const t = clamp((now - t0) / DUR, 0, 1), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, w = target();
+            if (w !== null) sc.scrollTop = start + (w - start) * e; else if (t > 0.5) return;
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }, delay);
+}
 function applyGuide(scroll) {
     document.querySelectorAll('.guide').forEach(e => e.classList.remove('guide'));
     const g = nextStep(); $('next-text').innerHTML = g.text;
     const els = g.sel ? [...document.querySelectorAll(g.sel)] : []; els.forEach(e => e.classList.add('guide'));
     const key = g.sel + '|' + g.text;
-    if (scroll && key !== lastGuide && els.length && S.stage === 3) { const t = els[els.length - 1]; setTimeout(() => { if (t.isConnected && $('lscroll').contains(t)) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 420); }
+    const moved = S.stageMove; S.stageMove = 0;
+    if (scroll && key !== lastGuide && els.length) {
+        const t = els[els.length - 1], isCont = /btn-cont1|btn-cont2|data-act="next"/.test(g.sel);
+        if (isCont) { if (moved !== 1) slowReveal(t, moved ? 900 : 150); }                     // CONTINUE is glowing: bring it gently into view at the bottom
+        else if (S.stage === 3) setTimeout(() => { if (t.isConnected && $('lscroll').contains(t)) t.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 420);
+    }
     lastGuide = key;
 }
 
@@ -2052,7 +2143,8 @@ function relayout(snap) {
 function draw() {
     const wrap = $('pv-wrap'), W = wrap.clientWidth, H = wrap.clientHeight, v = S.view || { cx: 0, cy: 0, s: 1 };
     const fl = S.flash ? { i: S.flash.i, k: clamp((performance.now() - S.flash.t0) / 900, 0, 1) } : null;
-    const r = structureSVG(S.st, S.lay, { pos: S.pos, counts: S.counts, fc: showFC(), hl: S.hl, pend: S.pend, flash: fl, hlLink: S.hlLink, drag: S.drag && S.drag.moved ? { from: S.drag.from, p: S.drag.p, el: S.arm } : null });
+    const roles = rolesOn() ? new Set(outerIds(S.st)) : null, dim = roles ? (curKey() === 'outer' ? new Set(centralIds(S.st)) : roles) : null;      // the atoms that are not worked on in this step get a grey symbol
+    const r = structureSVG(S.st, S.lay, { pos: S.pos, counts: S.counts, fc: showFC(), hl: S.hl, pend: S.pend, flash: fl, hlLink: S.hlLink, roles, dim, drag: S.drag && S.drag.moved ? { from: S.drag.from, p: S.drag.p, el: S.arm } : null });
     const ion = S.mol && S.mol.q && countsOK() ? bracketSVG(bbox(S.st, S.pos), S.mol.q) : '';
     $('cv-g').innerHTML = r.svg + ion;
     $('cv-g').setAttribute('transform', `translate(${W / 2 - v.cx * v.s} ${(H + 26) / 2 - v.cy * v.s}) scale(${v.s})`);
@@ -2157,7 +2249,7 @@ function emptyTool() { const k = activeBuild(); if (!S.st.atoms.length) { S.arm 
 function clearAll() {                              // wipe the drawing. Step by step, that means going back to placing the atoms.
     if (!canClear()) return;
     if (own()) { const q = Q.build; S.hist.push(clone(S.st)); S.st = { atoms: [], links: [] }; if (q) q.fb = null; S.pend = undefined; emptyTool(); relayout(); renderQA(); return; }
-    for (const k of ['skel', 'bond', 'outer', 'central', 'multi', 'fc', 'best']) Q[k] = { st: 'open', tries: 0, hints: 0, fb: null, vals: {}, ok: {}, sol: false };
+    for (const k of ['skel', 'bond', 'outer', 'central', 'multi', 'fc', 'best']) Q[k] = { st: 'open', tries: 0, hints: 0, fb: null, vals: {}, ok: {}, sol: false, ask: null };
     Q.hold = null; S.peek = {}; S.st = { atoms: [], links: [] }; S.hist = []; S.base = clone(S.st); S.pend = undefined; S.arm = null; S.tool = 'atom';
     relayout(true); renderQA(); redraw();
     toast('The drawing has been cleared. Start again by placing the atoms.', true);
@@ -2177,9 +2269,9 @@ function renderTray() {
     const k = activeBuild(), t = $('tray'), m = S.mol; let h;
     if (!m) h = '<span class="tmsg">Choose a molecule or ion on the left to begin.</span>';
     else if (S.stage !== 3) h = '<span class="tmsg">The drawing tools unlock when you reach step 3.</span>';
-    else if (!k) { const c = curKey(); h = `<span class="tmsg">${!c ? '✓ Structure complete.' : Q.hold ? 'Press <b>CONTINUE</b> to go on to the next step.' : c === 'count' ? 'First count the valence electrons (step A). The drawing tools unlock after that.' : 'Assign the formal charges in the panel on the left. Point at an atom to see how its electrons are counted.'}</span>`; }
+    else if (!k) { const c = curKey(); h = `<span class="tmsg">${!c ? '✓ Structure complete.' : Q.hold ? 'Press <b>CONTINUE</b> to go on to the next step.' : c === 'count' ? 'First count the valence electrons (step A). The drawing tools unlock after that.' : askPending(c) ? 'Answer the question in the panel on the left first. The tools unlock if there is something to draw.' : 'Assign the formal charges in the panel on the left. Point at an atom to see how its electrons are counted.'}</span>`; }
     else if (S.tool === 'atom') {
-        h = '<span class="tl">ELEMENTS</span>' + m.els.map(el => `<button type="button" class="chip${S.arm === el ? ' on' : ''}" data-chip="${el}" style="--c:${EL[el].c}" aria-pressed="${S.arm === el}" title="${cap(EL[el].n)}"><span class="el">${el}</span>${own() ? '' : `<span class="ct">${placed(el)} placed</span>`}</button>`).join('')
+        h = '<span class="tl">ELEMENTS</span>' + m.els.map(el => `<button type="button" class="chip${S.arm === el ? ' on' : ''}" data-chip="${el}" style="--c:${EL[el].c}" aria-pressed="${S.arm === el}" title="${cap(EL[el].n)}"><span class="el">${el}</span>${own() ? '' : `<span class="en" title="electronegativity">EN ${EL[el].en ? EL[el].en.toFixed(2) : '–'}</span><span class="ct">${placed(el)} placed</span>`}</button>`).join('')
             + `<span class="tmsg">${!S.st.atoms.length ? 'Click an element to place the first atom.' : S.arm ? `<b>${S.arm}</b> selected: click an atom, or press on it and drag outward, to attach ${/^[aeio]/.test(EL[S.arm].n) ? 'an' : 'a'} ${EL[S.arm].n}. Repeat to add more.` : 'Choose an element, then click the atom it should sit next to.'}</span>`;
     }
     else h = `<span class="tmsg">${{ bond: 'Click a connection between two atoms to make it a single bond (2 shared electrons).', dbl: 'Click a connection to make it a double bond (4 shared electrons). This does not move any lone pairs.', trp: 'Click a connection to make it a triple bond (6 shared electrons). This does not move any lone pairs.', lp: 'Click an atom to give it a lone pair (2 electrons).', share: S.pend !== undefined ? 'Now click the <b>bond</b> that should receive the lone pair.' : 'Click a lone pair (the two dots) to move it into the bond beside it. The number of electrons stays the same.', erase: k === 'skel' ? 'Click an outer atom to take it off the canvas.' : k === 'build' ? 'Click a lone pair, a bond or an outer atom to remove it.' : 'Click a lone pair or a bond to remove it.' }[S.tool] || 'Choose a tool.'}</span>`;
@@ -2215,6 +2307,7 @@ function updateUI() {
     const em = $('cv-empty'); em.classList.toggle('on', !S.st.atoms.length);
     em.innerHTML = '<div>' + (!S.mol ? 'Your Lewis structure will be drawn here.' : S.stage !== 3 ? `${S.mol.f}<br>The drawing starts in step 3.` : cur === 'count' ? 'First count the valence electrons (step A on the left).<br>Then you will build the structure here.' : 'Click an element above to place the first atom here.') + '</div>';
     $('pv-status').innerHTML = S.counts ? hoverText(S.hl) : ''; $('pv-status').style.display = $('pv-status').innerHTML ? '' : 'none';
+    $('role-key').style.display = rolesOn() && S.st.atoms.length ? '' : 'none';
 }
 function setHLLink(i) { if (i === S.hlLink) return; S.hlLink = i; draw(); }
 function setHL(ids) { const key = s => (s ? [...s].join(',') : ''); if (key(ids) === key(S.hl)) return; S.hl = ids; draw(); renderLedger(); $('pv-status').innerHTML = S.counts ? hoverText(S.hl) : ''; $('pv-status').style.display = $('pv-status').innerHTML ? '' : 'none'; }
@@ -2242,6 +2335,7 @@ function init() {
     qs.addEventListener('click', e => {
         const b = e.target.closest('[data-act]'); if (!b || b.disabled) return; const a = b.dataset.act, k = b.dataset.k;
         if (a === 'check') runCheck(k);
+        else if (a === 'ask') answerAsk(k, b.dataset.v);
         else if (a === 'hint') { Q[k].hints++; renderQA(); }
         else if (a === 'show') showSteps(k);
         else if (a === 'sol') { Q[k].sol = true; renderQA(); }
@@ -2343,6 +2437,7 @@ function init() {
     $('btn-theme').addEventListener('click', () => setTheme(!document.documentElement.classList.contains('light')));
     let th = null; try { th = localStorage.getItem('lewis-theme'); } catch (e) {}
     setTheme(th === 'light');
+    for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(ev, () => { scrollJob++; }, { passive: true, capture: true });      // the student takes over: stop any slow scroll
     resetProblem(); renderAll();
 }
 let applyMode = () => {};
